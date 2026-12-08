@@ -261,7 +261,7 @@ def write_telemetry_block(output):
             text_results.insert(tk.END, line, "emerald")
         elif "ALERT" in upper_line or "EXIT" in upper_line or "RE-ENTRY" in upper_line:
             text_results.insert(tk.END, line, "alert")
-        elif "KSA-CMD //" in line or "---" in line or "STATUS:" in upper_line:
+        elif "SOMAYAH-CC //" in line or "---" in line or "STATUS:" in upper_line:
             text_results.insert(tk.END, line, "gold")
         else:
             text_results.insert(tk.END, line, "normal")
@@ -596,8 +596,8 @@ def calculate_orbit():
         )
 
         output = (
-            f"KSA-CMD // {focus_body.upper()} HYPERBOLIC\n"
-            "-------------------------------------\n"
+            f"SOMAYAH-CC // {focus_body.upper()} HYPERBOLIC\n"
+            "-----------------------------------------\n"
             f"VECTOR:   {burn_dir.upper()} [{focus_body.upper()}]\n"
             f"VELOCITY: {speed:,.1f} m/s\n"
             f"V_ESC:    {v_esc:,.1f} m/s\n"
@@ -682,8 +682,8 @@ def calculate_orbit():
         update_hud_badges(soi_status="NOMINAL", soi_color=ACCENT_EMERALD)
 
     output = (
-        f"KSA-CMD // {focus_body.upper()} TELEMETRY\n"
-        "-------------------------------------\n"
+        f"SOMAYAH-CC // {focus_body.upper()} TELEMETRY\n"
+        "-----------------------------------------\n"
         f"VECTOR:   {burn_dir.upper()} [{focus_body.upper()}]\n"
         f"VELOCITY: {speed:,.1f} m/s\n"
         f"SMA:      {a_km:,.1f} km\n"
@@ -789,7 +789,7 @@ def plot_solar_system(focus_body="Earth", burn_dir="Prograde", v_inf=0.0, r_apoa
     ax.set_ylim(-limit, limit)
     ax.set_xlabel("HELIOCENTRIC X // AU", color=TEXT_MUTED, fontsize=8, family="monospace")
     ax.set_ylabel("HELIOCENTRIC Y // AU", color=TEXT_MUTED, fontsize=8, family="monospace")
-    ax.set_title(f"NEOM-TUP HELIO RADAR // LOCK: {focus_body.upper()}", color=ACCENT_GOLD, fontsize=10, pad=10, family="monospace")
+    ax.set_title(f"SOMAYAH CONTROL CENTER // LOCK: {focus_body.upper()}", color=ACCENT_GOLD, fontsize=10, pad=10, family="monospace")
 
 
 def plot_orbit(primary_r=EARTH_R, primary_mu=MU, primary_soi=EARTH_SOI,
@@ -896,7 +896,7 @@ def plot_orbit(primary_r=EARTH_R, primary_mu=MU, primary_soi=EARTH_SOI,
         ax.set_ylim(-limit, limit)
         ax.set_xlabel("LOCAL X // km", color=TEXT_MUTED, fontsize=8, family="monospace")
         ax.set_ylabel("LOCAL Y // km", color=TEXT_MUTED, fontsize=8, family="monospace")
-        ax.set_title(f"KSA-CMD // {focus_body.upper()} SECTOR TELEMETRY", color=ACCENT_GOLD, fontsize=10, pad=10, family="monospace")
+        ax.set_title(f"SOMAYAH CONTROL CENTER // {focus_body.upper()} SECTOR", color=ACCENT_GOLD, fontsize=10, pad=10, family="monospace")
 
     ax.set_aspect("equal")
     ax.set_facecolor(BG_PANEL)
@@ -931,12 +931,12 @@ def make_card(parent, title):
 
 # --- Root Window ---
 root = tk.Tk()
-root.title("NEOM-TUP // SAUDI ORBITAL COMMAND STATION")
+root.title("SOMAYAH CONTROL CENTER // ORBITAL & BALLISTICS STATION")
 root.geometry("1160x830")
 root.minsize(980, 720)
 root.config(bg=BG_VOID)
 
-# Top Header Bar (Najdi Gold + Futuristic Slate Accent)
+# Top Header Bar
 header_bar = tk.Frame(
     root, bg=BG_PANEL, highlightbackground=ACCENT_GOLD,
     highlightthickness=1, padx=18, pady=10
@@ -944,12 +944,12 @@ header_bar = tk.Frame(
 header_bar.pack(side=tk.TOP, fill=tk.X)
 
 tk.Label(
-    header_bar, text="◈ NEOM-TUP // SAUDI ORBITAL COMMAND", font=("Consolas", 13, "bold"),
+    header_bar, text="◈ SOMAYAH CONTROL CENTER", font=("Consolas", 13, "bold"),
     bg=BG_PANEL, fg=ACCENT_GOLD
 ).pack(side=tk.LEFT)
 
 tk.Label(
-    header_bar, text="  //  VISION 2030 DEEP-SPACE & BALLISTICS SUITE",
+    header_bar, text="  //  ORBITAL TELEMETRY & INTERCEPT CONSOLE",
     font=("Consolas", 9), bg=BG_PANEL, fg=TEXT_MUTED
 ).pack(side=tk.LEFT, padx=(6, 0))
 
@@ -1119,7 +1119,7 @@ tk.Label(
 ).pack(side=tk.LEFT)
 
 tk.Label(
-    log_header, text="KSA TELEMETRY", font=("Consolas", 8, "bold"),
+    log_header, text="SOMAYAH FEED", font=("Consolas", 8, "bold"),
     bg="#29200a", fg=ACCENT_GOLD, padx=6, pady=1
 ).pack(side=tk.RIGHT)
 
